@@ -3,10 +3,13 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
 
 jobs:
   test:
+    # 只在分支推送和 PR 上跑完整矩阵；tag 上跳过，避免每次发版重复 9 组合
+    if: github.event_name == 'pull_request' || github.ref_type == 'branch'
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
@@ -20,7 +23,11 @@ jobs:
       - run: npm test
 
   publish:
-    if: startsWith(github.ref, 'refs/tags/v')
+    # test 在 tag 上是 skipped，所以必须用 always() + 显式放行 skipped，否则发布永不触发
+    if: >-
+      always()
+      && startsWith(github.ref, 'refs/tags/v')
+      && (needs.test.result == 'success' || needs.test.result == 'skipped')
     needs: test
     runs-on: ubuntu-latest
     permissions:
@@ -32,6 +39,7 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
+      # npm publish 会自动触发 prepublishOnly（npm test），测试不过就不会发版
       - run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

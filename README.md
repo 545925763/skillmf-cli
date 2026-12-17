@@ -1,5 +1,6 @@
 # skillmf-cli
 
+[![CI](https://github.com/miaofang/skillmf-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/miaofang/skillmf-cli/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/skillmf-cli)](https://www.npmjs.com/package/skillmf-cli)
 [![npm downloads](https://img.shields.io/npm/dm/skillmf-cli)](https://www.npmjs.com/package/skillmf-cli)
 [![license](https://img.shields.io/npm/l/skillmf-cli)](https://github.com/miaofang/skillmf-cli/blob/main/LICENSE)
