@@ -39,16 +39,17 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     permissions:
-      id-token: write
+      id-token: write   # provenance 签名需要
       contents: read
     steps:
       - uses: actions/checkout@v4
-      # trusted publishing 要求 npm CLI >= 11.5.1 + Node >= 22.14
+      # 不升级 npm：npm@latest(12.x) 要求 Node ^22.22.2，runner 的 22.x 可能不满足。
+      # provenance 只需 npm >= 9.5，Node 22 自带的 10.9 已足够。
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
-      - run: npm install -g npm@latest
-      # npm publish 会自动触发 prepublishOnly（npm test），测试不过就不会发版。
-      # 不需要 NODE_AUTH_TOKEN：npm trusted publishing 用 GitHub OIDC 身份认证。
+      # npm publish 会自动触发 prepublishOnly（npm test），测试不过就不会发版
       - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
