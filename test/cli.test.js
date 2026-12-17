@@ -58,6 +58,11 @@ test('parseInstallArgs dsh 别名归一化为 deepseek-harness', () => {
   assert.equal(result.agent, 'deepseek-harness')
 })
 
+test('parseInstallArgs minimax 别名归一化为 minimax-code', () => {
+  const result = parseInstallArgs(['my-skill', '--agent', 'minimax'])
+  assert.equal(result.agent, 'minimax-code')
+})
+
 test('parseInstallArgs 拒绝未知 agent', () => {
   assert.throws(() => parseInstallArgs(['my-skill', '--agent', 'not-a-agent']), /unsupported agent/)
 })
@@ -74,8 +79,8 @@ test('parseInstallArgs 拒绝未知参数与裸 --target', () => {
 
 // ---------- agent 路径矩阵 ----------
 
-test('十个 agent 全部有路径解析器', () => {
-  const expected = ['claude-code', 'kimi-code', 'workbuddy', 'codebuddy', 'cursor', 'trae', 'qoder', 'devin', 'antigravity', 'deepseek-harness']
+test('十三个 agent 全部有路径解析器', () => {
+  const expected = ['claude-code', 'kimi-code', 'workbuddy', 'codebuddy', 'cursor', 'trae', 'qoder', 'zcode', 'minimax-code', 'qwenwork', 'devin', 'antigravity', 'deepseek-harness']
   assert.deepEqual(listAgents().sort(), expected.sort())
   for (const name of expected) {
     assert.equal(typeof agentPaths[name], 'function', `${name} 缺 resolver`)
@@ -89,6 +94,9 @@ test('关键 agent 路径与官方文档一致', () => {
   assert.equal(agentPaths.workbuddy(), join(home, '.workbuddy', 'skills'))
   assert.equal(agentPaths.codebuddy(), join(home, '.codebuddy', 'skills'))
   assert.equal(agentPaths.cursor(), join(home, '.cursor', 'skills'))
+  assert.equal(agentPaths.zcode(), join(home, '.zcode', 'skills'))
+  assert.equal(agentPaths['minimax-code'](), join(home, '.agents', 'skills'))
+  assert.equal(agentPaths.qwenwork(), join(home, '.qwenwork', 'skills'))
   // antigravity 官方全局优先位
   assert.equal(agentPaths.antigravity(), join(home, '.gemini', 'config', 'skills'))
   // deepseek-harness 全局个人位 rank 400
@@ -97,6 +105,7 @@ test('关键 agent 路径与官方文档一致', () => {
 
 test('normalizeAgentName 只归一化注册别名', () => {
   assert.equal(normalizeAgentName('dsh'), 'deepseek-harness')
+  assert.equal(normalizeAgentName('minimax'), 'minimax-code')
   assert.equal(normalizeAgentName('workbuddy'), 'workbuddy')
 })
 

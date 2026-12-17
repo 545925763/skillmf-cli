@@ -1,6 +1,6 @@
 {
   "name": "skillmf-cli",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Install Miaofang Skills into Claude Code, WorkBuddy, Cursor and other AI agents with device authorization",
   "type": "module",
   "bin": {
@@ -40,6 +40,9 @@
     "cursor",
     "workbuddy",
     "codebuddy",
+    "zcode",
+    "minimax",
+    "qwenwork",
     "mcp",
     "miaofang",
     "skillmf"

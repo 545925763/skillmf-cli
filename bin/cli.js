@@ -186,7 +186,7 @@ Usage:
   skillmf --version
 
 Agents: ${listAgents().join(', ')}
-Aliases: dsh → deepseek-harness
+Aliases: dsh → deepseek-harness, minimax → minimax-code
 
 Docs: https://skillmf.com`)
 }

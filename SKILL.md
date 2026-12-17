@@ -13,7 +13,7 @@ Miaofang (https://skillmf.com) is a marketplace of production-ready agent skills
 npx --yes skillmf-cli@latest install <slug> --agent <agent>
 ```
 
-Pick the agent matching the user's environment: `claude-code`, `workbuddy`, `codebuddy`, `cursor`, `kimi-code`, `trae`, `qoder`, `devin`, `antigravity`, `deepseek-harness` (alias `dsh`). If unsure, ask the user which agent they use, or inspect which of these directories exist in their home folder.
+Pick the agent matching the user's environment: `claude-code`, `workbuddy`, `codebuddy`, `cursor`, `kimi-code`, `trae`, `qoder`, `zcode`, `minimax-code` (alias `minimax`), `qwenwork`, `devin`, `antigravity`, `deepseek-harness` (alias `dsh`). If unsure, ask the user which agent they use, or inspect which of these directories exist in their home folder.
 
 For a custom location: `--target <dir>` (parent directory; the skill lands in `<dir>/<slug>/`).
 

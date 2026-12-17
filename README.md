@@ -6,7 +6,7 @@
 [![license](https://img.shields.io/npm/l/skillmf-cli)](https://github.com/545925763/skillmf-cli/blob/main/LICENSE)
 [![node](https://img.shields.io/node/v/skillmf-cli)](https://www.npmjs.com/package/skillmf-cli)
 
-The official CLI for installing [Miaofang Skills](https://skillmf.com) into AI coding agents — with OAuth-style device authorization, zero dependencies, and support for ten agents.
+The official CLI for installing [Miaofang Skills](https://skillmf.com) into AI coding agents — with OAuth-style device authorization, zero dependencies, and support for thirteen agents.
 
 **中文说明见文末 / Chinese notes at the bottom.**
 
@@ -20,7 +20,7 @@ npx --yes skillmf-cli@latest install strike-launch-motion --agent claude-code
 
 - **Device authorization** — no API keys to copy. The CLI prints a verification URL and code; approve in the browser once and the token is stored at `~/.skillmf/credentials.json` with `0600` permissions.
 - **Zero dependencies** — pure Node.js built-ins. Nothing in the supply chain to audit.
-- **Ten agents** — the right skills directory for each agent, per their official docs.
+- **Thirteen agents** — the right skills directory for each agent, per their official docs.
 
 ## Usage
 
@@ -50,11 +50,16 @@ Browse available skills at [skillmf.com](https://skillmf.com) — every skill pa
 | `kimi-code` | `$KIMI_CODE_HOME/skills` or `~/.kimi-code/skills` |
 | `trae` | `~/.trae-cn/skills` |
 | `qoder` | `~/.qoder/skills` |
+| `zcode` | `~/.zcode/skills` |
+| `minimax-code` (alias `minimax`) | `~/.agents/skills` |
+| `qwenwork` | `~/.qwenwork/skills` |
 | `devin` | `./.devin/skills` (project-local) |
 | `antigravity` | `~/.gemini/config/skills` |
 | `deepseek-harness` (alias `dsh`) | `~/.dsh/skills` |
 
 Paths follow each agent's official documentation. If your agent is missing, [open an issue](https://github.com/545925763/skillmf-cli/issues).
+
+Doubao Work is covered by the [Agent guide](https://skillmf.com/learn/agents/doubao-work): import the downloaded archive through the desktop app's local Skill upload flow. Its workspace path is profile-specific, so the CLI does not guess it; if you have confirmed the directory, pass it explicitly with `--target`.
 
 ## How device authorization works
 
@@ -96,7 +101,7 @@ Zero runtime dependencies is a design constraint — keep it that way.
 npx --yes skillmf-cli@latest install <技能slug> --agent workbuddy
 ```
 
-首次使用会进行设备授权：CLI 打印验证链接和授权码，浏览器里登录批准一次即可，凭证保存在 `~/.skillmf/credentials.json`（0600 权限）。支持 WorkBuddy、CodeBuddy、Claude Code、Cursor、Kimi Code、Trae、Qoder、Devin、Antigravity、DeepSeek Harness 十个 Agent，也可以 `--target` 装到任意目录。CLI 界面语言跟随系统（中文系统自动中文），可用 `SKILLMF_LANG=zh|en` 强制指定。
+首次使用会进行设备授权：CLI 打印验证链接和授权码，浏览器里登录批准一次即可，凭证保存在 `~/.skillmf/credentials.json`（0600 权限）。支持 WorkBuddy、CodeBuddy、Claude Code、Cursor、Kimi Code、Trae、Qoder、ZCode、MiniMax Code、QwenWork、Devin、Antigravity、DeepSeek Harness 十三个 Agent，也可以 `--target` 装到任意目录。CLI 界面语言跟随系统（中文系统自动中文），可用 `SKILLMF_LANG=zh|en` 强制指定。
 
 ## License
 
