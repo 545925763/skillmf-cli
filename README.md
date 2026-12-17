@@ -1,9 +1,9 @@
 # skillmf-cli
 
-[![CI](https://github.com/miaofang/skillmf-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/miaofang/skillmf-cli/actions/workflows/ci.yml)
+[![CI](https://github.com/skillmf/skillmf-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/skillmf/skillmf-cli/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/skillmf-cli)](https://www.npmjs.com/package/skillmf-cli)
 [![npm downloads](https://img.shields.io/npm/dm/skillmf-cli)](https://www.npmjs.com/package/skillmf-cli)
-[![license](https://img.shields.io/npm/l/skillmf-cli)](https://github.com/miaofang/skillmf-cli/blob/main/LICENSE)
+[![license](https://img.shields.io/npm/l/skillmf-cli)](https://github.com/skillmf/skillmf-cli/blob/main/LICENSE)
 [![node](https://img.shields.io/node/v/skillmf-cli)](https://www.npmjs.com/package/skillmf-cli)
 
 The official CLI for installing [Miaofang Skills](https://skillmf.com) into AI coding agents — with OAuth-style device authorization, zero dependencies, and support for ten agents.
@@ -54,7 +54,7 @@ Browse available skills at [skillmf.com](https://skillmf.com) — every skill pa
 | `antigravity` | `~/.gemini/config/skills` |
 | `deepseek-harness` (alias `dsh`) | `~/.dsh/skills` |
 
-Paths follow each agent's official documentation. If your agent is missing, [open an issue](https://github.com/miaofang/skillmf-cli/issues).
+Paths follow each agent's official documentation. If your agent is missing, [open an issue](https://github.com/skillmf/skillmf-cli/issues).
 
 ## How device authorization works
 
