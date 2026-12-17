@@ -8,12 +8,20 @@ on:
 
 jobs:
   test:
-    # 只在分支推送和 PR 上跑完整矩阵；tag 上跳过，避免每次发版重复 9 组合
+    # 只在分支推送和 PR 上跑完整矩阵；tag 上跳过，避免每次发版重复跑测试
     if: github.event_name == 'pull_request' || github.ref_type == 'branch'
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         node: [18, 20, 22]
+        # macOS runner 在新账号上并发受限：三个 Node 版本同时申请只会分到一台，
+        # 其余排队满 15 分钟被 GitHub 超时取消（run 49954542974 实测）。
+        # macOS 只验证 Node 22，18/20 由 ubuntu + windows 覆盖。
+        exclude:
+          - os: macos-latest
+            node: 18
+          - os: macos-latest
+            node: 20
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
