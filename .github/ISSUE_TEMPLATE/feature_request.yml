@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest a new agent, command, or behavior
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Related agent (if any)

@@ -1,0 +1,51 @@
+{
+  "name": "skillmf-cli",
+  "version": "1.1.0",
+  "description": "Install Miaofang Skills into Claude Code, WorkBuddy, Cursor and other AI agents with device authorization",
+  "type": "module",
+  "bin": {
+    "skillmf": "bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md",
+    "LICENSE",
+    "SKILL.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "homepage": "https://skillmf.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miaofang/skillmf-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/miaofang/skillmf-cli/issues"
+  },
+  "keywords": [
+    "skill",
+    "skills",
+    "agent-skills",
+    "skill-md",
+    "claude-code",
+    "ai-agent",
+    "ai-coding",
+    "cursor",
+    "workbuddy",
+    "codebuddy",
+    "mcp",
+    "miaofang",
+    "skillmf"
+  ],
+  "author": "Miaofang",
+  "publishConfig": {
+    "access": "public"
+  }
+}
