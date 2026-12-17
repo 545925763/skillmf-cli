@@ -11,7 +11,7 @@ Thanks for helping improve `skillmf-cli`.
 ## Development
 
 ```bash
-git clone https://github.com/skillmf/skillmf-cli.git
+git clone https://github.com/545925763/skillmf-cli.git
 cd skillmf-cli
 npm test
 ```
