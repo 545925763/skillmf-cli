@@ -35,11 +35,12 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+      # trusted publishing 要求 npm CLI >= 11.5.1 + Node >= 22.14
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
-      # npm publish 会自动触发 prepublishOnly（npm test），测试不过就不会发版
+      - run: npm install -g npm@latest
+      # npm publish 会自动触发 prepublishOnly（npm test），测试不过就不会发版。
+      # 不需要 NODE_AUTH_TOKEN：npm trusted publishing 用 GitHub OIDC 身份认证。
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
